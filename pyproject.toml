@@ -1,0 +1,29 @@
+[project]
+name = "tw-stock-mcp"
+version = "0.1.0"
+description = "MCP server for Taiwan stock market data (TWSE, TPEx, MOPS): monthly revenue, prices, institutional flows, announcements"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+keywords = ["mcp", "taiwan", "stock", "twse", "tpex", "mops"]
+dependencies = [
+    "mcp>=1.9,<2",
+    "httpx>=0.27",
+    "certifi",
+]
+
+[project.scripts]
+tw-stock-mcp = "tw_stock_mcp.server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tw_stock_mcp"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
